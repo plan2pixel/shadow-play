@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#2a0a0c" />
+    <title>Shadow Play</title>
+    <meta name="description" content="A candlelit puppet theatre puzzle. Spin each wooden puppet until its shadow fills the shape on the curtain." />
+    <link rel="icon" href="./favicon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <section id="game" class="screen game" hidden>
+      <header class="hud">
+        <button type="button" id="btn-levels" class="icon" aria-label="Levels">☰</button>
+        <div class="mid"><p id="h-act" class="h-act"></p><p id="h-time" class="h-time"></p></div>
+        <button type="button" class="icon mute" aria-label="Sound on">🔊</button>
+        <button type="button" id="btn-pause" class="icon" aria-label="Pause">❚❚</button>
+      </header>
+      <div class="stage"><canvas id="cv" aria-label="The theatre. Drag the puppet to spin it."></canvas><p id="hint" class="hint">Drag the puppet to spin it</p></div>
+      <footer class="dock">
+        <div class="meter" aria-live="polite"><span>Shadow match</span><div class="bar"><i id="m-fill"></i></div><b id="m-pct">0%</b></div>
+        <div class="turns">
+          <button type="button" class="tbtn" data-turn="yaw:-15" aria-label="Turn left">⟲</button>
+          <button type="button" class="tbtn" data-turn="pitch:-15" aria-label="Tip forward">⤓</button>
+          <button type="button" id="btn-snap" class="tbtn snap">Snap</button>
+          <button type="button" class="tbtn" data-turn="pitch:15" aria-label="Tip back">⤒</button>
+          <button type="button" class="tbtn" data-turn="yaw:15" aria-label="Turn right">⟳</button>
+        </div>
+      </footer>
+      <div id="win" class="win" hidden>
+        <p class="w-kicker">Bravo!</p>
+        <h2 id="w-title"></h2>
+        <p id="w-stars" class="w-stars"></p>
+        <p id="w-line" class="w-line"></p>
+        <div class="w-row">
+          <button type="button" id="btn-next" class="ticket primary">Next act ▶</button>
+          <button type="button" id="btn-again" class="ticket">Play again</button>
+          <button type="button" id="btn-list" class="ticket">Acts</button>
+        </div>
+      </div>
+      <div id="pause" class="overlay" hidden>
+        <div class="card">
+          <h2>Interval</h2>
+          <p id="p-line" class="p-line"></p>
+          <button type="button" id="btn-resume" class="ticket primary">Back to the show</button>
+          <button type="button" id="btn-restart" class="ticket">Restart this act</button>
+          <button type="button" id="btn-quit" class="ticket ghost">All acts</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="start" class="screen start">
+      <div class="card poster">
+        <p class="presents">Tinkerbin presents</p>
+        <h1>Shadow<br /><em>Play</em></h1>
+        <p class="sub">A candle, a wooden puppet and a curtain. Spin each puppet until its shadow fills the shape on the curtain, and see what it turns into.</p>
+        <button type="button" id="btn-play" class="ticket primary big">Take your seat <small id="play-note"></small></button>
+        <button type="button" id="btn-open-list" class="ticket">Choose an act</button>
+        <p class="fine">16 acts · later acts have two candles and two shadows</p>
+      </div>
+      <button type="button" class="icon mute corner" aria-label="Sound on">🔊</button>
+    </section>
+
+    <section id="list" class="screen list" hidden>
+      <header class="list-head"><button type="button" id="btn-list-back" class="icon" aria-label="Back">←</button><h2>Tonight's programme</h2><p id="list-stars" class="list-stars"></p></header>
+      <div id="list-grid" class="list-grid"></div>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

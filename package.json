@@ -1,0 +1,17 @@
+{
+  "name": "shadow-play",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Spin a puppet in front of a candle until its shadow fills the shape on the curtain. Made for Tinkerbin.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}
